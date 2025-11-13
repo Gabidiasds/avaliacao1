@@ -1,0 +1,67 @@
+import java.util.Scanner;
+
+public class SistemaEscolar {
+    public static void main(String[] args) {
+        Scanner entrada = new Scanner(System.in);
+        double[] notas = new double[8];
+
+        System.out.println("=== Sistema Escolar ===");
+        System.out.println("Digite as 8 notas anuais do aluno:");
+
+        for (int i = 0; i < 8; i++) {
+            System.out.print("Nota " + (i + 1) + ": ");
+            notas[i] = entrada.nextDouble();
+        }
+
+        // Cálculo das médias bimestrais (cada 2 notas formam 1 bimestre)
+        double[] mediasBimestrais = new double[4];
+        int indice = 0;
+        for (int i = 0; i < 4; i++) {
+            mediasBimestrais[i] = (notas[indice] + notas[indice + 1]) / 2;
+            indice += 2;
+        }
+
+        // Cálculo das médias semestrais
+        double mediaSemestre1 = (mediasBimestrais[0] + mediasBimestrais[1]) / 2;
+        double mediaSemestre2 = (mediasBimestrais[2] + mediasBimestrais[3]) / 2;
+
+        // Média final
+        double mediaFinal = (mediaSemestre1 + mediaSemestre2) / 2;
+
+        System.out.println("\n=== Resultados ===");
+        for (int i = 0; i < 4; i++) {
+            System.out.printf("Média do %dº bimestre: %.2f%n", (i + 1), mediasBimestrais[i]);
+        }
+
+        System.out.printf("%nMédia do 1º semestre: %.2f%n", mediaSemestre1);
+        System.out.printf("Média do 2º semestre: %.2f%n", mediaSemestre2);
+        System.out.printf("MÉDIA FINAL: %.2f%n", mediaFinal);
+
+        entrada.close();
+    }
+}
+import java.util.Scanner;
+
+public class ConversaoTemperatura {
+    public static void main(String[] args) {
+        // Cria o objeto Scanner para leitura de dados do usuário
+        Scanner input = new Scanner(System.in);
+
+        // Solicita a entrada da temperatura em Celsius
+        System.out.print("Digite a temperatura em graus Celsius (°C): ");
+        double celsius = input.nextDouble();
+
+        // Realiza as conversões
+        double fahrenheit = (celsius * 9 / 5) + 32;
+        double kelvin = celsius + 273.15;
+
+        // Exibe os resultados
+        System.out.println("\n=== Conversão de Temperaturas ===");
+        System.out.printf("Temperatura em Celsius: %.2f °C%n", celsius);
+        System.out.printf("Temperatura em Fahrenheit: %.2f °F%n", fahrenheit);
+        System.out.printf("Temperatura em Kelvin: %.2f K%n", kelvin);
+
+        // Fecha o scanner
+        input.close();
+    }
+}
